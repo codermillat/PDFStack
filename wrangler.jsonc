@@ -1,0 +1,26 @@
+// ponytail: database_id is per-account. Run `npx wrangler d1 create pdfstack`
+// and paste the `database_id` here before deploying. Local dev uses the Workers
+// dev SQLite and does not need this value.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pdfstack",
+  "main": "src/index.ts",
+  "compatibility_date": "2024-06-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "pdfstack",
+      "database_id": "ca65b716-6e7d-4d96-bcfe-5f759e02a82a",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "FREE_PDFS_PER_DAY": "3",
+    "MAX_PAGES": "8",
+    "PRO_PRICE_STARS": "100"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "pdfstack",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "db:init": "wrangler d1 execute pdfstack --remote --file migrations/0001_init.sql",
+    "db:init:local": "wrangler d1 execute pdfstack --local --file migrations/0001_init.sql",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "pdf-lib": "1.17.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20240620.0",
+    "typescript": "^5.5.0",
+    "wrangler": "^3.65.0"
+  }
+}
